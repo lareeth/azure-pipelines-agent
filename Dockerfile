@@ -63,6 +63,24 @@ RUN dnf install -y \
     dnf clean all && \
     rm -rf /var/cache/yum
 
+RUN dnf install -y \
+		php84 \
+		php84-php-curl \
+		php84-php-bcmath \
+		php84-php-xml \
+		php84-php-zip \
+		php84-php-mbstring \
+		php84-php-pear \
+		php84-php-json \
+		php84-php-pdo \
+		php84-php-pecl-xdebug \
+		php84-php-gd \
+		php84-php-imagick \
+		php84-php-pgsql \
+		php84-php-mysqlnd && \
+    dnf clean all && \
+    rm -rf /var/cache/yum
+
 RUN curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/$TARGETARCH/kubectl" && \
 	install kubectl /usr/bin/kubectl && \
 	rm -rf kubectl
